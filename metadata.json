@@ -1,0 +1,6 @@
+{
+  "name": "Academia do Bombeiro",
+  "description": "Plataforma modular de estudos, banco de questões, simulados e painel administrativo para formação de Bombeiro Civil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,314 @@
+{
+  "entities": {
+    "AcademySettings": {
+      "title": "AcademySettings",
+      "description": "Configuracoes visuais e institucionais personalizaveis da plataforma.",
+      "type": "object",
+      "properties": {
+        "institutionName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "primaryColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "secondaryColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "institutionalInfo": { "type": "string", "maxLength": 2000 },
+        "normDisclaimer": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["institutionName", "subtitle", "logoUrl", "primaryColor", "secondaryColor", "institutionalInfo", "normDisclaimer", "updatedAt", "updatedBy"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registro de administradores autorizados a gerenciar conteudos.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado do estudante ou administrador (isolado por UID).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "role", "createdAt", "updatedAt"]
+    },
+    "Level": {
+      "title": "Level",
+      "description": "Nivel de aprofundamento totalmente personalizavel pelo administrador.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "description": { "type": "string", "maxLength": 500 },
+        "order": { "type": "number" },
+        "accentTone": { "type": "string", "enum": ["emerald", "amber", "crimson", "blue", "slate"] },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "description", "order", "accentTone", "published", "createdAt", "updatedAt"]
+    },
+    "Module": {
+      "title": "Module",
+      "description": "Modulo principal do curso de Bombeiro Civil.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "iconName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["title", "description", "iconName", "order", "published", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Assunto pertencente a um modulo, associado a niveis de aprofundamento.",
+      "type": "object",
+      "properties": {
+        "moduleId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "order": { "type": "number" },
+        "levelIds": { "type": "array" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["moduleId", "title", "description", "order", "levelIds", "published", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "StudyBlock": {
+      "title": "StudyBlock",
+      "description": "Bloco independente de estudo com conteudo rico, imagens, referencias e normas tecnicas.",
+      "type": "object",
+      "properties": {
+        "moduleId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "subjectId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "levelId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 100000 },
+        "images": { "type": "array" },
+        "references": { "type": "array" },
+        "externalLinks": { "type": "array" },
+        "estimatedMinutes": { "type": "number" },
+        "order": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "sourceInfo": { "type": "string", "maxLength": 300 },
+        "normReference": { "type": "string", "maxLength": 200 },
+        "limitationsNote": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["moduleId", "subjectId", "levelId", "title", "subtitle", "content", "images", "references", "externalLinks", "estimatedMinutes", "order", "status", "authorName", "sourceInfo", "normReference", "limitationsNote", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Questao do banco flexivel com associacoes multiplas e justificativas.",
+      "type": "object",
+      "properties": {
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "type": { "type": "string", "enum": ["multiple_choice", "true_false", "short_answer", "essay", "matching"] },
+        "options": { "type": "array" },
+        "matchingPairs": { "type": "array" },
+        "correctAnswer": { "type": "string", "maxLength": 2000 },
+        "explanation": { "type": "string", "maxLength": 5000 },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "moduleIds": { "type": "array" },
+        "subjectIds": { "type": "array" },
+        "levelIds": { "type": "array" },
+        "studyBlockIds": { "type": "array" },
+        "reference": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["prompt", "type", "options", "matchingPairs", "correctAnswer", "explanation", "difficulty", "moduleIds", "subjectIds", "levelIds", "studyBlockIds", "reference", "status", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "SimuladoTemplate": {
+      "title": "SimuladoTemplate",
+      "description": "Configuracao de simulado cadastrada pelo administrador.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "scopeType": { "type": "string", "enum": ["general", "module", "subject", "level", "custom"] },
+        "moduleId": { "type": "string", "maxLength": 128 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "levelId": { "type": "string", "maxLength": 128 },
+        "questionCount": { "type": "number" },
+        "difficultyFilter": { "type": "string", "enum": ["all", "easy", "medium", "hard"] },
+        "timeLimitMinutes": { "type": "number" },
+        "selectionMode": { "type": "string", "enum": ["random", "manual"] },
+        "manualQuestionIds": { "type": "array" },
+        "showAnswersDuringQuiz": { "type": "boolean" },
+        "maxAttempts": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["title", "description", "scopeType", "moduleId", "subjectId", "levelId", "questionCount", "difficultyFilter", "timeLimitMinutes", "selectionMode", "manualQuestionIds", "showAnswersDuringQuiz", "maxAttempts", "published", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "BlockProgress": {
+      "title": "BlockProgress",
+      "description": "Progresso e conclusao de um bloco de estudo pelo estudante.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "blockId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "moduleId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "subjectId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "levelId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "completed": { "type": "boolean" },
+        "lastAccessedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "blockId", "moduleId", "subjectId", "levelId", "completed", "lastAccessedAt", "updatedAt"]
+    },
+    "QuestionAttempt": {
+      "title": "QuestionAttempt",
+      "description": "Registro historico imutavel de tentativa de resolucao de questao.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "questionId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "moduleIds": { "type": "array" },
+        "subjectIds": { "type": "array" },
+        "levelIds": { "type": "array" },
+        "studyBlockIds": { "type": "array" },
+        "selectedAnswer": { "type": "string", "maxLength": 4000 },
+        "isCorrect": { "type": "boolean" },
+        "selfEvaluated": { "type": "boolean" },
+        "timeSpentSeconds": { "type": "number" },
+        "mode": { "type": "string", "enum": ["practice", "exam", "simulado", "review"] },
+        "simuladoSessionId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "questionId", "moduleIds", "subjectIds", "levelIds", "studyBlockIds", "selectedAnswer", "isCorrect", "selfEvaluated", "timeSpentSeconds", "mode", "simuladoSessionId", "createdAt"]
+    },
+    "FlaggedQuestion": {
+      "title": "FlaggedQuestion",
+      "description": "Questao marcada pelo estudante para revisao posterior.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "questionId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "note": { "type": "string", "maxLength": 500 },
+        "flaggedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "questionId", "note", "flaggedAt"]
+    },
+    "SimuladoSession": {
+      "title": "SimuladoSession",
+      "description": "Relatorio historico imutavel de simulado realizado pelo estudante.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "simuladoId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "scopeType": { "type": "string", "enum": ["general", "module", "subject", "level", "custom"] },
+        "totalQuestions": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "wrongCount": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "wrongQuestionIds": { "type": "array" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "simuladoId", "title", "scopeType", "totalQuestions", "correctCount", "wrongCount", "accuracy", "durationSeconds", "wrongQuestionIds", "completedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Registro das ultimas alteracoes administrativas realizadas na plataforma.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "enum": ["create", "update", "delete", "publish", "unpublish", "import", "seed", "settings"] },
+        "entityType": { "type": "string", "enum": ["module", "subject", "level", "studyBlock", "question", "simulado", "settings", "admin", "backup"] },
+        "entityTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "actorUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "entityType", "entityTitle", "actorUid", "actorName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/academySettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AcademySettings" },
+      "description": "Configuracoes globais personalizaveis da instituicao."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Registro de administradores autorizados."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil privado do usuario."
+    },
+    "/users/{uid}/blockProgress/{blockId}": {
+      "schema": { "$ref": "#/entities/BlockProgress" },
+      "description": "Progresso de leitura e conclusao por bloco de estudo."
+    },
+    "/users/{uid}/questionAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuestionAttempt" },
+      "description": "Historico imutavel de tentativas de questoes."
+    },
+    "/users/{uid}/flaggedQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/FlaggedQuestion" },
+      "description": "Questoes salvas para revisao posterior."
+    },
+    "/users/{uid}/simuladoSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/SimuladoSession" },
+      "description": "Historico imutavel de simulados concluidos."
+    },
+    "/levels/{levelId}": {
+      "schema": { "$ref": "#/entities/Level" },
+      "description": "Niveis de aprofundamento dinamicos."
+    },
+    "/modules/{moduleId}": {
+      "schema": { "$ref": "#/entities/Module" },
+      "description": "Modulos do curso."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Assuntos de cada modulo."
+    },
+    "/studyBlocks/{blockId}": {
+      "schema": { "$ref": "#/entities/StudyBlock" },
+      "description": "Blocos independentes de estudo."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Banco de questoes com associacoes multiplas."
+    },
+    "/simulados/{simuladoId}": {
+      "schema": { "$ref": "#/entities/SimuladoTemplate" },
+      "description": "Simulados configurados pelo administrador."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Historico das ultimas alteracoes administrativas."
+    }
+  }
+}
